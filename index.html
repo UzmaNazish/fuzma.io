@@ -1,103 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Resume - John Doe</title>
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-    margin: 0;
-    padding: 20px;
-  }
-  .container {
-    max-width: 900px;
-    margin: auto;
-    background: #fff;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-  }
-  h1, h2 {
-    color: #333;
-  }
-  .header {
-    text-align: center;
-  }
-  .contact {
-    color: gray;
-    font-size: 14px;
-  }
-  .section {
-    margin-top: 25px;
-  }
-  ul {
-    margin-left: 20px;
-  }
-  .skills span {
-    display: inline-block;
-    background: #e3f2fd;
-    color: #1565c0;
-    padding: 6px 12px;
-    margin: 5px;
-    border-radius: 15px;
-    font-size: 13px;
-  }
-</style>
-</head>
-<body>
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Mail, Phone, Linkedin, MapPin, Download } from "lucide-react";
+import { motion } from "framer-motion";
 
-<div class="container">
-  <!-- Header -->
-  <div class="header">
-    <h1>John Doe</h1>
-    <p>Senior Business Analyst</p>
-    <div class="contact">
-      📧 john.doe@email.com | 📞 +91 9876543210 | 📍 Hyderabad
+export default function Portfolio() {
+
+  const downloadPDF = () => {
+    window.print();
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-gray-100 p-6 flex justify-center">
+      <div className="max-w-4xl w-full space-y-6">
+
+        {/* Header */}
+        <motion.div initial={{ opacity: 0, y: -40 }} animate={{ opacity: 1, y: 0 }}>
+          <Card className="shadow-xl rounded-2xl text-center">
+            <CardContent className="p-6">
+              <h1 className="text-3xl font-bold">Nazish Uzma</h1>
+              <p className="text-lg text-gray-600">Senior Business Analyst – Cognizant</p>
+
+              <div className="flex flex-wrap justify-center gap-6 mt-4 text-sm text-gray-500">
+                <span className="flex items-center gap-1"><Mail size={14}/> nazish@email.com</span>
+                <span className="flex items-center gap-1"><Phone size={14}/> +91 9876543210</span>
+                <span className="flex items-center gap-1"><Linkedin size={14}/> linkedin.com/in/nazish</span>
+                <span className="flex items-center gap-1"><MapPin size={14}/> Hyderabad, India</span>
+              </div>
+
+              <Button onClick={downloadPDF} className="mt-4">
+                <Download className="mr-2" size={16}/> Download PDF
+              </Button>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Summary */}
+        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}>
+          <Card>
+            <CardContent className="p-6">
+              <h2 className="text-xl font-semibold mb-2">Professional Summary</h2>
+              <p>
+                Results-driven Senior Business Analyst with strong expertise in stakeholder management,
+                requirement gathering, and delivering scalable business solutions. Passionate about using
+                data-driven insights to improve decision-making and business outcomes.
+              </p>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Projects */}
+        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}>
+          <Card>
+            <CardContent className="p-6">
+              <h2 className="text-xl font-semibold mb-4">Projects</h2>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-semibold">Data Analytics Dashboard</h3>
+                  <p className="text-gray-600">Developed dashboards using Power BI to improve reporting efficiency by 30%.</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">Process Optimization Initiative</h3>
+                  <p className="text-gray-600">Streamlined workflows and reduced operational delays across teams.</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">Requirement Automation Tool</h3>
+                  <p className="text-gray-600">Led the design of automation solutions for requirement tracking.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Skills */}
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
+          <Card>
+            <CardContent className="p-6">
+              <h2 className="text-xl font-semibold mb-2">Skills</h2>
+              <div className="flex flex-wrap gap-2">
+                {["Business Analysis","Stakeholder Management","Agile","SQL","Power BI","Data Analysis"].map(skill => (
+                  <span key={skill} className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+      </div>
     </div>
-  </div>
-
-  <!-- Summary -->
-  <div class="section">
-    <h2>Professional Summary</h2>
-    <p>
-      Experienced Business Analyst with 8+ years of expertise in requirement gathering,
-      stakeholder management, and delivering data-driven insights.
-    </p>
-  </div>
-
-  <!-- Experience -->
-  <div class="section">
-    <h2>Experience</h2>
-    <h3>Senior Business Analyst - Cognizant</h3>
-    <p><em>2021 – Present</em></p>
-    <ul>
-      <li>Led requirement gathering sessions with stakeholders</li>
-      <li>Improved reporting efficiency by 30%</li>
-      <li>Collaborated with cross-functional teams</li>
-    </ul>
-
-    <h3>Business Analyst - TCS</h3>
-    <p><em>2018 – 2021</em></p>
-    <ul>
-      <li>Documented business requirements</li>
-      <li>Supported product lifecycle delivery</li>
-    </ul>
-  </div>
-
-  <!-- Skills -->
-  <div class="section">
-    <h2>Skills</h2>
-    <div class="skills">
-      <span>Business Analysis</span>
-      <span>SQL</span>
-      <span>Power BI</span>
-      <span>Agile</span>
-      <span>Stakeholder Management</span>
-      <span>Data Analysis</span>
-    </div>
-  </div>
-</div>
-
-</body>
-</html>
+  );
+}
